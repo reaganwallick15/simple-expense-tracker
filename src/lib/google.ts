@@ -46,6 +46,7 @@ export async function uploadToDrive(
       body: stream,
     },
     fields: 'id, webViewLink',
+    supportsAllDrives: true,
   })
 
   const fileId = response.data.id
@@ -62,6 +63,7 @@ export async function uploadToDrive(
       role: 'reader',
       type: 'anyone',
     },
+    supportsAllDrives: true,
   })
 
   return { id: fileId, webViewLink }
